@@ -1,0 +1,69 @@
+# 示例配置文件
+# 复制此文件为 application.yml 并根据实际情况修改配置
+
+spring:
+  application:
+    name: rag-application
+
+  ai:
+    # OpenAI兼容的Chat模型配置 - 远程Windows机器上的模型
+    openai:
+      chat:
+        options:
+          # 远程Chat模型的API地址（请替换为实际的Windows机器IP和端口）
+          # 示例: http://192.168.1.100:8000/v1
+          base-url: http://YOUR_WINDOWS_IP:PORT/v1
+          # API Key (如果需要，可以通过环境变量设置)
+          # 使用环境变量: export OPENAI_API_KEY=your-api-key
+          api-key: ${OPENAI_API_KEY:your-api-key-here}
+          # 模型名称
+          # 使用环境变量: export CHAT_MODEL_NAME=your-chat-model
+          model: ${CHAT_MODEL_NAME:gpt-3.5-turbo}
+          # 温度参数 (0.0-2.0)
+          temperature: 0.7
+          # 最大token数
+          max-tokens: 1000
+      # Embedding模型配置 - 远程Windows机器上的模型
+      embedding:
+        options:
+          # 远程Embedding模型的API地址（请替换为实际的Windows机器IP和端口）
+          # 示例: http://192.168.1.100:8000/v1
+          base-url: http://YOUR_WINDOWS_IP:PORT/v1
+          # API Key (如果需要，可以通过环境变量设置)
+          # 使用环境变量: export OPENAI_API_KEY=your-api-key
+          api-key: ${OPENAI_API_KEY:your-api-key-here}
+          # Embedding模型名称
+          # 使用环境变量: export EMBEDDING_MODEL_NAME=your-embedding-model
+          model: ${EMBEDDING_MODEL_NAME:text-embedding-ada-002}
+          # Embedding维度 (根据实际模型调整)
+          dimensions: 1536
+
+    # Vector Store配置
+    vectorstore:
+      simple:
+        # 向量存储类型：内存存储（生产环境建议使用Redis或PostgreSQL）
+        initialize-schema: true
+
+# RAG配置
+rag:
+  # 检索相关文档数量 (建议值: 3-10)
+  top-k: 5
+  # 相似度阈值 (0.0-1.0, 值越高要求越严格)
+  similarity-threshold: 0.7
+  # 是否启用RAG (false时直接使用Chat模型，不进行检索)
+  enabled: true
+
+# 服务器配置
+server:
+  port: 8080
+
+# 日志配置
+logging:
+  level:
+    # Spring AI日志级别
+    org.springframework.ai: DEBUG
+    # 应用日志级别
+    com.example.rag: DEBUG
+    # 根日志级别
+    root: INFO
+

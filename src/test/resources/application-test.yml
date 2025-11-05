@@ -1,0 +1,17 @@
+spring:
+  ai:
+    openai:
+      chat:
+        options:
+          base-url: http://localhost:8000/v1
+          api-key: test-key
+          model: test-chat-model
+      embedding:
+        options:
+          base-url: http://localhost:8000/v1
+          api-key: test-key
+          model: test-embedding-model
+
+rag:
+  enabled: false
+

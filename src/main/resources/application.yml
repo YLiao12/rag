@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: rag-application
+
+  ai:
+    # OpenAI兼容的Chat模型配置 - 远程Windows机器上的模型
+    openai:
+      chat:
+        options:
+          # 远程Chat模型的API地址（请替换为实际的Windows机器IP和端口）
+          base-url: http://YOUR_WINDOWS_IP:PORT/v1
+          # API Key (如果需要，可以通过环境变量设置)
+          api-key: ${OPENAI_API_KEY:your-api-key-here}
+          # 模型名称
+          model: ${CHAT_MODEL_NAME:gpt-3.5-turbo}
+          # 温度参数
+          temperature: 0.7
+          # 最大token数
+          max-tokens: 1000
+      # Embedding模型配置 - 远程Windows机器上的模型
+      embedding:
+        options:
+          # 远程Embedding模型的API地址（请替换为实际的Windows机器IP和端口）
+          base-url: http://YOUR_WINDOWS_IP:PORT/v1
+          # API Key (如果需要，可以通过环境变量设置)
+          api-key: ${OPENAI_API_KEY:your-api-key-here}
+          # Embedding模型名称
+          model: ${EMBEDDING_MODEL_NAME:text-embedding-ada-002}
+          # Embedding维度
+          dimensions: 1536
+
+    # pgvector Vector Store配置
+    pgvector:
+      # 启用pgvector向量存储
+      enabled: true
+
+  # 数据库配置
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rag_db
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    # 连接池配置
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+# RAG配置
+rag:
+  # 检索相关文档数量
+  top-k: 5
+  # 相似度阈值
+  similarity-threshold: 0.7
+  # 是否启用RAG
+  enabled: true
+
+# 服务器配置
+server:
+  port: 8080
+
+# 日志配置
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    com.example.rag: DEBUG
+
